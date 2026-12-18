@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+
+# Local runs write here; the committed results/ files are the published ones.
+results/**/*.tmp
+
+# OAR campaign
+oarsub/site.sh
+oarsub/logs/
+
+# Campaign trees pulled from the cluster stay local on this branch; the published
+# measurements live on the oar-campaign branch.
+results/campaign/
+
+# Pulled campaign trees that are not the canonical copy.  pull_results.sh rsyncs
+# the whole remote results/ dir, so every pull brings back every measurement that
+# is still on the cluster, not only the tag it was asked for.  A measurement is
+# committed once, under the tag that produced it; the copies a later pull drags
+# along are byte-identical and are ignored here rather than published again.
+# These patterns do not untrack the canonical copies, which are already tracked.
+results/campaign/*/glass_calibration/
+results/campaign/*/variance_inflation/20260904/
+# glass_match is committed once, under the most complete pull; the copies under
+# the earlier tags are byte-identical to it.
+results/campaign/20260907c/glass_match/
+results/campaign/20260907m/glass_match/
+# A 10-seed fragment in the pre-rewrite layout (sweep/seedNNN/setNNN/ rather than
+# sweep/nsideNNNN/seedNNN.json), superseded by the family-H sweep.  34 MB of a run
+# no published number rests on.
+results/campaign/*/isdtests/*/sweep/
+results/campaign/*/simulations/
+results/campaign/*/benchmarks/
+results/campaign/*/ls10_mocklrt/
+results/campaign/*/logs/
+
+# Weight products a profile or check run leaves behind; they are regenerated, not published.
+results/**/*_WEIGHTS.fits

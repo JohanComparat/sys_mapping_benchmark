@@ -18,7 +18,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
 dependencies = [
-    "sys-mapping>=1.2",
+    "sys-mapping>=1.4",
     "numpy",
     "scipy",
     "healpy",
@@ -38,3 +38,8 @@ Package = "https://github.com/JohanComparat/sys_mapping"
 testpaths = ["benchmark"]
 addopts = "-v"
 markers = ["slow: marks tests as slow (deselect with '-m \"not slow\"')"]
+
+# No importable package: benchmark/ is a pytest directory, not a package; installing
+# only registers the dependencies (sys-mapping, ...).
+[tool.setuptools]
+packages = []
